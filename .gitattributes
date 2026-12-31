@@ -1,0 +1,4 @@
+* -text
+docs/index.html linguist-generated=true
+docs/tracking.json linguist-generated=true
+assets/mp/** linguist-vendored=true

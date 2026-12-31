@@ -1,0 +1,22 @@
+'use strict';
+// Split the offline build for Pages. Load the hand tracker only on a camera request.
+const fs=require('node:fs'),path=require('node:path');
+const {build}=require('./build.cjs');
+const docs=path.join(__dirname,'docs');
+fs.mkdirSync(docs,{recursive:true});
+let app=fs.readFileSync(build(path.join(__dirname,'dist')),'utf8');
+const tag='<script id="mp" type="application/json">';
+const start=app.indexOf(tag)+tag.length,end=app.indexOf('</script>',start);
+const send="s.worker.postMessage({pack:JSON.parse(byId('mp').textContent)});";
+if(start<tag.length||end<=start||!app.includes(send))throw Error('Check camera template');
+const runtime=app.slice(start,end);
+JSON.parse(runtime);
+fs.writeFileSync(path.join(docs,'tracking.json'),runtime);
+app=(app.slice(0,start)+app.slice(end)).replace(send,`const response=await fetch('./tracking.json');
+  if(!response.ok)throw new Error('Missing hand tracker');
+  const pack=await response.json();
+  if(session!==s)return;
+  s.worker.postMessage({pack});`);
+fs.writeFileSync(path.join(docs,'index.html'),app);
+fs.writeFileSync(path.join(docs,'.nojekyll'),'');
+console.log('Built docs/index.html and docs/tracking.json');

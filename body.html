@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><title>星潮 3.2 · 银河穿焰</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02050c"><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#02050c;color:#f1f1ee;font:14px/1.5 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#bay{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:crosshair}
+body.hide #bay{cursor:none}#overlay{transition:opacity .46s;position:fixed;inset:0;pointer-events:none}
+body.hide #overlay{opacity:0}#overlay button,#overlay input{pointer-events:auto}
+body.hide #overlay :is(button,input){pointer-events:none}
+header{display:flex;align-items:center;gap:12px;position:absolute;top:max(23px,env(safe-area-inset-top));left:3.1vw;right:3.1vw;text-shadow:0 2px 7px #030916}
+header span{letter-spacing:.32em;font-size:18px;font-weight:600}header em{font:13px/1.2 "Microsoft YaHei",sans-serif;color:#b7c6d7;padding-left:15px;border-left:1px solid #ffffff54;letter-spacing:.14em}
+#mark{color:#ffdbac;width:31px;height:31px}
+button{background:none;border:none;cursor:pointer;display:inline-flex;justify-content:center;gap:8px;align-items:center;padding:0;font:inherit;color:inherit;min-height:39px}
+button:hover{color:#ffe7bf}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #ffdfa7;outline-offset:3px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header button{width:39px;border-radius:50%;border:1px solid #dcebf536;background:#07122460}
+#info{margin-left:auto}
+footer{position:absolute;width:min(94vw,705px);bottom:max(5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center}
+#hint{display:inline-block;background:#030b15b8;border-radius:20px;padding:4px 14px;color:#e1e9f1;letter-spacing:.08em;font-size:12px;margin:0 0 12px;text-shadow:0 1px 6px #010817}
+nav{display:flex;align-items:center;justify-content:space-between;background:#07121eda;border:1px solid #cfdce837;border-radius:100px;padding:9px 11px;box-shadow:0 8px 30px #01040b3d;backdrop-filter:blur(16px)}
+nav button{border-radius:100px;padding:0 15px;white-space:nowrap;transition:color .2s,background-color .2s}
+nav b{font:13px Georgia;color:#f6d9ac;letter-spacing:.04em}
+nav button[aria-pressed=true]{background:#fce3bc23;color:#ffe0af}
+#play{width:41px;height:41px;border-radius:50%;background:#ffdeb0;color:#211813;flex-shrink:0;padding:0}
+#play svg{width:17px;height:17px;fill:currentColor;stroke-width:1}
+#play:hover{background:#ffecd2}
+#reset{padding:0;width:38px}.split{height:17px;width:1px;background:#ffffff35}
+#meter{display:flex;align-items:center;margin:10px 12px 0;gap:13px;color:#cbd4e1;font:12px/16px Consolas,monospace;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:18px;border:0;margin:0;background:transparent;cursor:pointer}
+input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#ffddad var(--pc),#d1ddeb42 var(--pc));border-radius:2px}
+input::-webkit-slider-thumb{appearance:none;width:9px;height:9px;background:#ffe1b4;border-radius:50%;margin-top:-3.5px}
+input::-moz-range-thumb{background:#ffe1b4;border:0;width:9px;height:9px;border-radius:50%}
+input::-moz-range-track{height:2px;background:#d1ddeb42}input::-moz-range-progress{background:#ffddad}
+button[hidden],[hidden]{display:none!important}#wait{position:fixed;inset:0;display:grid;align-content:center;text-align:center;z-index:5;color:#ffe3bd;background:#030915;padding:25px;letter-spacing:.11em}
+dialog{margin:auto;background:#091626;color:#f6ede4;max-width:min(430px,92vw);border-radius:23px;border:1px solid #7088a958;padding:26px 30px;box-shadow:0 16px 75px #02040a8a}
+dialog::backdrop{background:#03081793;backdrop-filter:blur(8px)}
+dialog h2{font-size:18px;margin:0 0 14px;font-weight:500;letter-spacing:.09em}
+dialog p{font-size:14px;line-height:1.85;color:#bfd1e2}a{color:#ffddad;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#d1b58558}
+dialog button{float:right;background:#ffdfb0;color:#1c160e;border-radius:22px;padding:0 23px}dialog button:hover{color:black}
+@media(max-width:690px){
+header{left:4vw;right:4vw;gap:9px}header span{font-size:16px}header button{min-height:35px;width:35px}header em{font-size:12px}
+footer{width:min(96vw,510px);bottom:max(3.2vh,calc(10px + env(safe-area-inset-bottom)))}
+nav{padding:6px 7px}nav button{font-size:12px;gap:0;flex-direction:column;line-height:1.37;padding:1px 1.65vw;min-height:44px;border-radius:16px}
+nav b{font-size:12px}#hint{font-size:11px}nav .split{display:none}#play{height:35px;width:35px;min-height:35px}#reset{width:27px}#meter{margin-top:7px}
+}
+@media(max-width:367px){#reset{display:none}nav button{padding:0 4px}}
+@media(max-height:490px){footer{bottom:10px}#hint{display:none}header{top:10px}nav{padding:4px 8px}#meter{margin-top:3px}}
+
+
+
+
+#info{margin-left:0}
+#actions{display:flex;gap:7px}
+#actions button{min-height:38px;height:38px;width:auto;padding:0 15px;border-radius:26px;background:#09121e80;backdrop-filter:blur(8px);font-size:13px;gap:6px}
+#actions button[aria-pressed=true]{border-color:#ffd9a080;background:#2c231bd9;color:#ffdfb4}
+#actions button small{font-size:13px}
+#actions button svg{width:17px;height:17px}
+#actions button[aria-pressed=true] .off{display:none}
+#actions button[aria-pressed=false] .on{display:none}
+#caption{position:absolute;z-index:0;pointer-events:none;bottom:10vh;left:6vw;right:6vw;text-align:center;transition:bottom .35s ease-out;text-wrap:balance;overflow-wrap:anywhere;color:#ffefd5;font:500 clamp(20px,2vw,37px)/1.48 'STSong','SimSun',serif;letter-spacing:.12em;text-shadow:0 1px 5px #01050b,0 3px 14px #01050b,0 2px 32px #000}
+body:not(.hide) #caption{bottom:calc(max(5vh,env(safe-area-inset-bottom)) + 112px)}
+body.show-words #hint{visibility:hidden}
+#words{width:445px;padding:25px 26px 24px;max-height:92dvh}
+#words p{font-size:13px;line-height:1.7;margin-bottom:14px}
+#words label{display:block;font-size:13px;color:#c6d4e0;margin-bottom:14px}
+#words label i{font:14px Georgia;color:#ffdcaa;letter-spacing:.08em;margin-right:6px}
+#words input{display:block;width:100%;margin-top:5px;background:#06111f;border:1px solid #ffffff30;outline-offset:2px;color:#fff2d7;font:15px 'Microsoft YaHei',sans-serif;padding:11px 12px;border-radius:10px}
+#words .row{display:flex;gap:9px;justify-content:flex-end;margin-top:21px;flex-wrap:wrap}
+#words button{float:none;padding:0 17px}
+#words .quiet{background:#142438;color:#dbe6f0}
+#words #closeText{border:0;background:none;float:right;padding:0;min-height:27px;width:28px;color:#e6eaf3}
+body.hide #overlay{visibility:hidden;transition:opacity .34s,visibility 0s .34s}
+@media(max-width:890px){
+ header{gap:8px;top:max(15px,env(safe-area-inset-top));left:2.8vw;right:2.8vw}
+ #actions button{padding:0 9px}
+ #info,#full{width:34px;height:34px;min-height:34px}
+ header em{display:none}
+ 
+}
+@media(max-width:716px){
+ #actions{position:absolute;top:46px;left:50%;transform:translateX(-50%);gap:7px}
+ #actions button{height:32px;min-height:32px;padding:0 12px;white-space:nowrap}
+ header span{font-size:15px;letter-spacing:.19em}
+ 
+ 
+ #mark{width:25px}
+ #caption{font-size:clamp(16px,4.45vw,24px);letter-spacing:.07em}
+ body:not(.hide) #caption{bottom:calc(max(3.2vh,10px + env(safe-area-inset-bottom)) + 105px)}
+ #words{padding:19px}
+}
+@media(max-width:360px){header{gap:6px}header span{font-size:14px}}
+@media(max-height:510px){
+ #hint{display:none}
+ #mark,header span,header em{display:none}
+ header{top:8px}
+ #actions{position:static;transform:none}
+ #actions button{padding:0 9px;min-height:33px;height:33px}
+ 
+ #actions button small{display:none}
+ #actions button svg{width:16px}
+ #caption{font-size:17px}
+ body:not(.hide) #caption{bottom:98px}
+}
+%%CSS%%
+</style></head>
+<body>
+<canvas id="bay" aria-label="星潮海湾烟花。点按夜空可以试放烟花。"></canvas>
+<canvas id="memories" hidden></canvas>
+<div id="caption" hidden></div>
+<div id="overlay">
+<header>
+<svg id="mark" viewBox="-16 -16 32 32" aria-hidden="true"></svg>
+<span>星潮</span><em>银河穿焰　/　2027</em>
+<button id="trial" title="第一人称试飞 I · 按住画面接管"><svg viewBox="0 0 24 24"><path d="M12 2 3 21l9-5 9 5Z M12 16v-5"/></svg>试飞</button>
+<button id="gesture" aria-pressed="false" title="打开手势面板 · G 开关摄像头"><svg viewBox="0 0 24 24"><path d="M6 13V6a1.5 1.5 0 0 1 3 0v5-7.5a1.5 1.5 0 0 1 3 0V11 5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7a6.8 6.8 0 0 1-12 4l-4-6a1.5 1.5 0 0 1 2-2Z"/></svg>手势</button>
+<div id="actions">
+<button id="stars" aria-label="星空" title="星空开关 T" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg><small>星空</small></button>
+<button id="sfx" aria-pressed="false" title="烟花音效 S" aria-label="烟花音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg><small>音效</small></button>
+<button id="music" aria-pressed="false" title="试听《第一束光》 M" aria-label="试听配乐"><svg viewBox="0 0 24 24"><path d="M9 16V5l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15.5" rx="3" ry="2.4"/></svg><small>配乐</small></button>
+<button id="wish" aria-pressed="false" title="输入烟花提示词或祝福语 C" aria-label="定制烟花和祝福语"><svg viewBox="0 0 24 24"><path d="M4 18V4h16v13H9l-5 4zM8 9h8m-8 4h5"/></svg><small>创作</small></button>
+</div>
+<button id="info" aria-label="操作和素材出处" title="操作和素材出处"><svg viewBox="0 0 24 24"><path d="M10 11h2v6m-2 0h4M12 6.5v.2" stroke-width="2"/></svg></button>
+<button id="full" aria-label="全屏" title="全屏 F"><svg viewBox="0 0 24 24"><path d="M4 10V5h5m6 0h5v5m0 4v5h-5m-6 0H4v-5"/></svg></button>
+</header>
+<footer>
+<p id="hint">点按夜空试放烟花　 ·　 移动鼠标或轻触画面唤回控制栏</p>
+<nav aria-label="选景">
+<button id="play" aria-label="暂停或播放" title="暂停或播放 · 空格"></button>
+<button id="reset" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M5.1 7.5A8.4 8.4 0 1 1 4 14M4.8 3v5h5"/></svg></button>
+<i class="split"></i>
+<button data-scene="-1"><b>A+C</b>海湾空镜</button>
+<button data-scene="0"><b>01</b>海上花束</button>
+<button data-scene="1"><b>02</b>金红垂柳</button>
+<button data-scene="2"><b>03</b>桥畔金雨</button>
+</nav>
+<div id="meter"><time id="now">00:00</time><input type="range" min="0" max="18" step=".01" value="0" id="seek" aria-label="暂停并拖动试放进度"><time>00:18</time></div>
+</footer>
+</div>
+<button id="recording" hidden title="停止并保存当前片段"><i></i><span id="elapsed"></span> 结束录制</button>
+<div id="banner" hidden role="status"></div>
+<aside id="pip" hidden aria-label="手势识别状态">
+<div id="feed"><video id="lens" playsinline muted></video><canvas id="bones" width="384" height="288"></canvas></div>
+<div id="charge"></div>
+<div class="live"><i></i><button id="handSettings" title="手势设置"><span id="readout">等待授权</span></button><button id="fold" aria-label="收起镜头画面" title="收起或显示镜头 P">－</button><button id="stop" aria-label="关闭摄像头" title="关闭摄像头 G">×</button></div>
+</aside>
+<dialog id="guide">
+<button class="close" id="closeGuide" aria-label="返回夜空">×</button>
+<h2>手势与试放</h2>
+<p id="camNote"></p>
+<div class="demos">
+<button data-demo="point" title="试放 · I"><svg viewBox="0 0 24 24"><path d="M4 19C9 9 15 19 19 5M14 5h5v5"/></svg><strong>食指飞行</strong><kbd>I</kbd><small>左右转向，上抬穿花，下压掠海</small></button>
+<button data-demo="tunnel" title="试放 · U"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 12h.1"/></svg><strong>烟花隧道</strong><kbd>U</kbd><small>食指停在画面中央约 1.3 秒</small></button>
+<button data-demo="pinch" title="试放 · K"><svg viewBox="0 0 24 24"><path d="M8 5A8 8 0 1 0 19 16M18 2v8M14 6h8"/></svg><strong>螺旋连射</strong><kbd>K</kbd><small>拇指与食指捏合，其余指伸直</small></button>
+<button data-demo="salvo" title="试放 · J"><svg viewBox="0 0 24 24"><path d="M12 21V4M5 6l7 15 7-15M2 12l10 9 10-9"/></svg><strong>金冠齐射</strong><kbd>J</kbd><small>握拳半秒，看到提示就张手</small></button>
+<button data-demo="meteor" title="试放 · R"><svg viewBox="0 0 24 24"><path d="M6 13 17 2M10 17 21 6M7 9l5-5M15 16l5-5M3 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><strong>流星召唤</strong><kbd>R</kbd><small>张开一只手，向左或向右快挥</small></button>
+<button data-demo="hole" title="试放 · B"><svg viewBox="0 0 24 24"><path d="M2 14c-2 6 22 0 20-5S0 11 2 14M7 11a6 6 0 1 1 10 5M8 17a6 6 0 0 0 8 0"/></svg><strong>烟花黑洞</strong><kbd>B</kbd><small>持续握拳约 1.7 秒</small></button>
+<button data-demo="zoom" title="试放 · N"><svg viewBox="0 0 24 24"><path d="M8 12H2l4-4m-4 4 4 4m10-4h6l-4-4m4 4-4 4"/></svg><strong>双掌聚能</strong><kbd>N</kbd><small>双掌先靠近，再拉开后合拢</small></button>
+<button data-demo="finale" title="试放 · O"><svg viewBox="0 0 24 24"><path d="M12 20V3M5 20l-1-8M19 20l1-8M8 16C8 7 3 5 1 10M16 16C16 7 21 5 23 10M10 7Q5 0 3 5m11 2q5-7 7-2"/></svg><strong>瀑布终幕</strong><kbd>O</kbd><small>双掌分开入镜，保持 1.3 秒</small></button>
+<button data-demo="heart" title="试放 · L"><svg viewBox="0 0 24 24"><path d="M12 21S2 14 2 8.5c0-5 6.5-7.5 10-2.6 3.5-4.9 10-2.4 10 2.6C22 14 12 21 12 21Z"/></svg><strong>玫瑰心雨</strong><kbd>L</kbd><small>双手比心，指尖相接</small></button>
+<button data-demo="year" title="试放 · Y"><svg viewBox="0 0 24 24"><path d="M4 3l8 18L20 3"/></svg><strong>星火 2027</strong><kbd>Y</kbd><small>单手比 V，保持半秒</small></button>
+</div>
+<div class="tuning">
+<label>灵敏度<input type="range" id="sensitivity" value="52" min="0" max="100"><output>52</output></label>
+<label>稳定度<input type="range" id="smoothing" value="56" min="0" max="100"><output>56</output></label>
+</div>
+<div class="bar"><button class="link" id="restoreHand">恢复默认</button><button id="calibrate" class="quiet" hidden>校准中心</button><button id="power">开启摄像头</button></div>
+</dialog>
+<dialog id="words">
+<form id="wordForm" novalidate>
+<button type="button" id="closeText" aria-label="取消"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<h2>定制烟花</h2>
+<div class="tabs"><button id="artTab" type="button" aria-pressed="true">烟花</button><button type="button" id="mapTab" aria-pressed="false">星图</button><button id="linesTab" type="button" aria-pressed="false">祝福</button><button id="albumTab" type="button" aria-pressed="false">照片与配乐</button><button id="saveTab" type="button" aria-pressed="false">作品</button></div>
+<div id="artPage">
+<p>直接写祝福，或用颜色搭配图案。用引号标出想在夜空显示的字，最多 24 个字。</p>
+<label>烟花提示词<input id="prompt" type="text" maxlength="90" placeholder="粉色爱心和金色蝴蝶" autocomplete="off"></label>
+<div id="samples"><button type="button">蓝紫色星球</button><button type="button">粉色爱心</button><button type="button">金色蝴蝶</button><button type="button">金色“2027”</button></div>
+<p id="parsed">在本机匹配关键词。还支持星星、垂柳和齐射。</p>
+<div class="inline"><label><input type="checkbox" id="autoArt">每轮开场放这组烟花</label></div>
+<div class="row"><button type="button" class="quiet" id="erase">清空特效</button><button type="submit" id="send">点亮夜空</button></div>
+</div>
+<div id="mapPage" hidden>
+<p>在这里画下签名或图案，点亮后会变成一幅粒子星图。也可以导入透明底或黑白剪影。</p>
+<canvas id="pad" width="720" height="396" aria-label="手绘星图画布"></canvas>
+<div class="bar mapTools"><button type="button" id="fromImage" class="link">导入轮廓</button><button type="button" id="air" class="link" hidden>用食指隔空画</button><button type="button" id="clearPad" class="link">清除笔迹</button></div>
+<input id="outline" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="inline inks" aria-label="星图颜色"><button type="button" data-ink="0" style="--ink:#ffd59b" aria-pressed="true" title="金色" aria-label="金色"></button><button type="button" data-ink="1" style="--ink:#ff7799" aria-pressed="false" title="粉色" aria-label="粉色"></button><button type="button" data-ink="2" style="--ink:#74ebc0" aria-pressed="false" title="薄荷" aria-label="薄荷"></button><button type="button" data-ink="3" style="--ink:#7bbdfa" aria-pressed="false" title="蓝色" aria-label="蓝色"></button><button type="button" data-ink="4" style="--ink:#be9afe" aria-pressed="false" title="紫色" aria-label="紫色"></button><button type="button" data-ink="5" style="--ink:#fff9f1" aria-pressed="false" title="银白" aria-label="银白"></button></div>
+<div class="note" id="mapNote" role="status">开启摄像头后，可在这里选择用食指隔空画。</div>
+<div class="row"><button type="button" id="mapToStart" class="quiet">设为开场</button><button type="button" id="shineMap">点亮星图</button></div>
+</div>
+<div id="linesPage" hidden>
+<p>每句对应一段烟花。可以直接改写，留空的段落不显示文字。</p>
+<label><i>01</i> 海上花束<input maxlength="30" value="这一年，辛苦啦。" autocomplete="off" id="line1"></label>
+<label><i>02</i> 金红垂柳<input maxlength="30" value="愿你离喜欢的生活，再近一点。" autocomplete="off" id="line2"></label>
+<label><i>03</i> 桥畔金雨<input maxlength="30" value="2027，新年快乐！" autocomplete="off" id="line3"></label>
+<div class="row"><button id="offText" class="quiet" type="button">隐藏祝福</button><button id="tryText" type="submit">从头试播</button></div>
+</div>
+<div id="albumPage" hidden>
+<p>让照片沿着星轨依次浮现。可选 1 到 14 张，本次演出全长 18 秒。</p>
+<div class="bar"><button type="button" class="quiet" id="pickPhotos">选本地照片</button><button type="button" class="quiet" id="samplesBtn">试用 14 张示例</button></div>
+<input type="file" accept="image/jpeg,image/png,image/webp" id="photosInput" multiple hidden>
+<div id="thumbnails" hidden></div>
+<div class="bar" id="cutControls" hidden><label>第 <span id="photoIdx">1</span> 张在<input id="cutAt" type="number" min="0" max="17.7" step=".01">秒出现</label><button type="button" id="cutReset" class="link">均分时间</button></div>
+<div id="albumNote" class="note" role="status">默认不显示相册。照片只在本机读取。</div>
+<div class="soundRow"><span>配乐</span><strong id="trackTitle">第一束光</strong><button type="button" id="localSong" class="link">换曲</button><button type="button" class="link" id="defaultSong">恢复</button></div>
+<input type="file" id="trackFile" accept="audio/*" hidden>
+<div class="row"><button type="button" class="quiet" id="noAlbum">隐藏相册</button><button type="button" id="listenShow">从头播放</button></div>
+</div>
+<div id="savePage" hidden>
+<h3>录一场烟火</h3>
+<p>从开场录满 18 秒自动下载。可以用手势或鼠标加演，画面只保留烟花、照片和字幕。请保持页面在前台。</p>
+<div class="inline"><label><input type="checkbox" id="recSong">配乐</label><label><input type="checkbox" id="recFx">音效</label></div>
+<button type="button" id="record" class="fill">开始录制</button>
+<h3>保存和继续创作</h3>
+<p>下载作品文件，保留祝福、提示词、星图、星空、选用的照片、曲子和切换时间。以后可从这里载入。文件可能含私人素材，请妥善保管。</p>
+<div class="bar"><button type="button" class="quiet" id="loadWork">载入作品</button><button type="button" class="quiet" id="storeWork">保存作品</button></div>
+<input id="workFile" type="file" accept=".json" hidden>
+<div id="workNote" class="note" role="status"></div>
+</div></form></dialog>
+<dialog id="about">
+<h2>银河穿焰</h2>
+<p>点「试飞」或按 I，沿海面穿过一次桥洞，再爬升穿进烟花。按住画面拖动可以接管方向，松开后恢复巡航。启用手势后单独伸出食指，即可向指尖方向飞行。穿过烟花时，左右轻划会拨开余烬。戴上耳机，按 S 开启音效，可听见烟花从身前掠过。若画面中心偏移，可在手势面板校准。</p>
+<p>从 A＋C 查看海湾空镜。点选 01、02、03 可以跳到对应的烟花，轻点夜空可在该位置加放一束，按住拖动可以画出星轨。拖动进度条可逐段暂停查看。</p>
+<p>按空格暂停，H 隐藏控制栏，F 全屏，T 切换星空，C 打开创作。按 G 开关摄像头，P 收起镜头。按 J 齐射、K 连射、L 比心、Y 点亮 2027。按 U 进隧道、R 唤流星、B 造黑洞、N 双掌聚能、O 触发终幕。</p>
+<p>音效和配乐可独立试听。烟花声按燃放时间编排，配乐选用《第一束光》后 18 秒。祝福语可以直接输入，只在本次打开中生效。</p>
+<p>银河以 <a href="https://science.nasa.gov/svs/deep-star-maps-2020/" target="_blank" rel="noreferrer">NASA SVS · Deep Star Maps 2020</a> 为底图，由 Ernie Wright 制作。星表含 Gaia DR2（Gaia team / ESA）。星光颜色、天空朝向和动态亮度为演出设计。</p>
+<p>跨海桥与城市灯火取材于 Unsplash 上的 <a href="https://unsplash.com/photos/a-large-bridge-over-a-body-of-water-at-night-z4mLlmfDzbw" target="_blank" rel="noreferrer">Shibin Joseph</a> 和 <a href="https://unsplash.com/photos/city-skyline-with-illuminated-bridge-at-night-1bXXosqAX30" target="_blank" rel="noreferrer">Youssef Mubarak</a>。烟花、烟雾与水面由程序实时绘制。</p>
+<p>手部关键点由 MediaPipe Hand Landmarker 在本机计算。离开页面后摄像头自动关闭。</p>
+<details><summary>示例照片与署名</summary><pre>%%CREDITS%%</pre></details>
+<details><summary>MediaPipe · Apache License 2.0</summary><pre>%%LICENSE%%</pre></details>
+<form method="dialog"><button>返回夜空</button></form></dialog>
+<div id="wait">正在点亮海湾…</div>
+<script id="galaxyData" type="text/plain">%%MAP%%</script>
+<script id="a" type="text/plain">%%A%%</script><script id="c" type="text/plain">%%C%%</script>
+<script id="fxData" type="text/plain">%%FX%%</script><script id="musicData" type="text/plain">%%SONG%%</script><script type="application/json" id="photoBank">%%PHOTOS%%</script>
+<script id="worker" type="text/plain">%%WORKER%%</script><script id="mp" type="application/json">%%RUNTIME%%</script><script>%%JS%%</script>
+</body></html>
